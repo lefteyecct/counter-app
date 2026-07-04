@@ -6,17 +6,39 @@
 <style>
   body {
     height: 100vh;
+    width: 100vw;
     margin: 0;
     display: flex;
-    flex-direction: column;
     align-items: center;
     justify-content: center;
     font-family: Arial, sans-serif;
-    background: #f5f5f5;
+    background: #fdf6e3;
+    overflow: hidden;
+    position: relative;
+  }
+  #labrador {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: min(80vw, 480px);
+    height: auto;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .card {
+    position: relative;
+    z-index: 1;
+    background: rgba(255, 255, 255, 0.85);
+    padding: 2rem 3rem;
+    border-radius: 20px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    text-align: center;
   }
   #count {
     font-size: 4rem;
     margin-bottom: 1rem;
+    color: #4a3a1f;
   }
   button {
     font-size: 1.2rem;
@@ -27,7 +49,7 @@
     cursor: pointer;
   }
   #increment {
-    background: #4caf50;
+    background: #d9a441;
     color: white;
   }
   #reset {
@@ -36,10 +58,30 @@
 </style>
 </head>
 <body>
-  <div id="count">0</div>
-  <div>
-    <button id="increment">Click me</button>
-    <button id="reset">Reset</button>
+  <svg id="labrador" viewBox="0 0 400 440" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="330" cy="330" rx="30" ry="55" fill="#F4DFA0" transform="rotate(-30 330 330)"/>
+    <ellipse cx="200" cy="320" rx="115" ry="100" fill="#F4DFA0"/>
+    <ellipse cx="155" cy="410" rx="28" ry="30" fill="#FBF3DE"/>
+    <ellipse cx="245" cy="410" rx="28" ry="30" fill="#FBF3DE"/>
+    <ellipse cx="110" cy="175" rx="38" ry="75" fill="#E8CC7B" transform="rotate(-15 110 175)"/>
+    <ellipse cx="290" cy="175" rx="38" ry="75" fill="#E8CC7B" transform="rotate(15 290 175)"/>
+    <circle cx="200" cy="160" r="95" fill="#F4DFA0"/>
+    <ellipse cx="200" cy="205" rx="60" ry="45" fill="#FBF3DE"/>
+    <ellipse cx="200" cy="185" rx="20" ry="14" fill="#3b2f2f"/>
+    <path d="M200,199 L200,215" stroke="#3b2f2f" stroke-width="3" stroke-linecap="round"/>
+    <path d="M170,220 Q200,240 230,220" stroke="#3b2f2f" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <circle cx="160" cy="145" r="13" fill="#3b2f2f"/>
+    <circle cx="240" cy="145" r="13" fill="#3b2f2f"/>
+    <circle cx="164" cy="140" r="4" fill="#ffffff"/>
+    <circle cx="244" cy="140" r="4" fill="#ffffff"/>
+  </svg>
+
+  <div class="card">
+    <div id="count">0</div>
+    <div>
+      <button id="increment">Click me</button>
+      <button id="reset">Reset</button>
+    </div>
   </div>
 
 <script>
